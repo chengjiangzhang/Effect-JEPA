@@ -31,3 +31,14 @@ The scene archives unpack into separate `scene_XXXX/` directories. Unpack the sh
 The skill includes its Python runtime, example configuration and quality criteria. Its workflow describes the CARLA 0.9.16 installation and GPU requirements. The current skill also includes fixes developed after the initial collection. Capture provenance is recorded separately for each scene. [Skill](skills/carla-paired-data/SKILL.md) · [Data contract](skills/carla-paired-data/references/data-contract.md)
 
 The simulations and town assets are from the CARLA project. CARLA credits the Computer Vision Center at the Universitat Autònoma de Barcelona and its contributors. The upstream license section describes the MIT license for CARLA code and CC-BY terms for CARLA assets. [CARLA 0.9.16 acknowledgments and licenses](https://github.com/carla-simulator/carla/tree/0.9.16#licenses) · [CARLA software notice](third_party/CARLA-LICENSE.txt)
+
+## Effect-JEPA Modeling & Evaluation (`exp/effect-jepa-v1`)
+
+This branch adds the core Effect-JEPA experiment plan, leakage-free data/action interface, frozen visual feature extractor (V-JEPA 2 default, DINOv2 switchable), canonical `ego(t0)` BEV Effect-JEPA model and ablations, and the 4-layer causal evaluation harness (Protocol A & Protocol B, including the training-free Residual Reuse baseline).
+
+- [Experiment Plan](docs/EXPERIMENT_PLAN.md)
+- Main & ablation configs: `configs/effect_jepa_vjepa2.yaml`, `configs/effect_jepa_dinov2.yaml`, `configs/ablations/`
+- Core package: `effect_jepa/` (`data/`, `backbones/`, `models/`, `eval/`, `train/`)
+- Turnkey GPU scripts: `scripts/run_phase0_audit.sh`, `scripts/run_phase1_extract.sh`, `scripts/run_phase2_ablations.sh`, `scripts/run_eval.sh`
+- Offline unit test suite: `pytest -q tests/`
+

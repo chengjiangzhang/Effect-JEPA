@@ -1,0 +1,8 @@
+base_config: ../effect_jepa_vjepa2.yaml
+experiment_name: ablation_camera_frame_jepa
+
+model:
+  space_mode: camera_tokens
+
+loss:
+  use_covisibility_mask: false

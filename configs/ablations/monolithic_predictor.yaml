@@ -1,0 +1,8 @@
+base_config: ../effect_jepa_vjepa2.yaml
+experiment_name: ablation_monolithic_predictor
+
+model:
+  predictor_mode: monolithic
+
+loss:
+  lambda_sparsity: 0.0

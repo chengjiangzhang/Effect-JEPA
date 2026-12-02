@@ -1,0 +1,70 @@
+experiment_name: effect_jepa_vjepa2
+seed: 20261201
+
+backbone:
+  name: vjepa2
+  model_id: facebook/vjepa2-vitl-fpc64-256
+  image_size: 256
+  feature_dim: 1024
+  patch_grid: [16, 16]
+  dtype: float16
+
+data:
+  history_steps: 5
+  future_steps: 8
+  max_agents: 8
+  use_repeat_noise_floor: true
+  use_feature_cache: true
+  num_workers: 4
+
+model:
+  space_mode: canonical_bev        # canonical_bev | camera_tokens
+  predictor_mode: base_plus_effect # base_plus_effect | monolithic
+  protocol_mode: protocol_a        # protocol_a | protocol_b
+  latent_dim: 256
+  bev_grid:
+    x_min: -16.0
+    x_max: 48.0
+    y_min: -24.0
+    y_max: 24.0
+    nx: 32
+    ny: 24
+    z_anchors: [0.35, 1.05, 1.75]
+  predictor:
+    depth: 6
+    num_heads: 8
+    mlp_ratio: 4.0
+    dropout: 0.1
+    action_hidden_dim: 256
+    abduction_context: false
+
+loss:
+  paired_supervision: true
+  lambda_pred: 1.0
+  lambda_effect: 2.0
+  lambda_contrast: 0.5
+  lambda_sparsity: 0.05
+  contrast_temperature: 0.1
+  repeat_deadzone_scale: 1.5
+  use_covisibility_mask: true
+
+train:
+  epochs: 40
+  batch_size: 4                    # scenes per batch (each scene has 5 paired branches)
+  lr: 3.0e-4
+  weight_decay: 1.0e-2
+  warmup_epochs: 3
+  grad_clip_norm: 1.0
+  amp_dtype: bfloat16
+  val_every_epochs: 2
+  save_every_epochs: 5
+
+readout:
+  epochs: 30
+  batch_size: 8
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  lambda_ego: 1.0
+  lambda_agents: 1.5
+  lambda_collision: 1.0
+  lambda_safety_rank: 1.0

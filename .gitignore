@@ -1,0 +1,31 @@
+# Python / build
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Experiment artifacts & caches
+runs/
+checkpoints/
+feat_cache/
+outputs/
+wandb/
+*.ckpt
+*.pt
+*.pth
+*.tar.zst
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,7 @@
+base_config: ../effect_jepa_vjepa2.yaml
+experiment_name: protocol_b_abduction_jepa
+
+model:
+  protocol_mode: protocol_b
+  predictor:
+    abduction_context: true

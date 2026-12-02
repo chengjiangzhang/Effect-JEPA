@@ -1,0 +1,9 @@
+base_config: ../effect_jepa_vjepa2.yaml
+experiment_name: ablation_single_branch_jepa
+
+loss:
+  paired_supervision: false
+  lambda_pred: 1.0
+  lambda_effect: 0.0
+  lambda_contrast: 0.0
+  lambda_sparsity: 0.0

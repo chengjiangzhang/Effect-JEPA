@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "effect-jepa"
+version = "0.1.0"
+description = "Effect-JEPA: Action-Conditioned Latent World Model and Evaluation Harness for CARLA-Paired Counterfactual Driving"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24,<3",
+    "Pillow>=10,<13",
+    "PyYAML>=6.0",
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "transformers>=4.46",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["effect_jepa*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

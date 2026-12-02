@@ -1,0 +1,10 @@
+base_config: effect_jepa_vjepa2.yaml
+experiment_name: effect_jepa_dinov2
+
+backbone:
+  name: dinov2
+  model_id: facebook/dinov2-large
+  image_size: 224
+  feature_dim: 1024
+  patch_grid: [16, 16]
+  dtype: float16
